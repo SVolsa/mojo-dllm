@@ -201,10 +201,12 @@ least 1`, `needs --visual`, or `needs an integer`.
 
 `./mojo-dllm chat --model PATH` loads the tokenizer and weights once. Enter
 one message per line. Each answer gets a fresh masked canvas. LLaDA trims
-each message. Dream preserves spaces and uses its default system message
-unless you give `--system TEXT`. The launcher passes this command straight to
-the binary, so use a local GGUF path and `--device cpu` (default) or
-`--device gpu`.
+each message. Dream preserves spaces. If you omit `--system` or pass
+`--system ""`, Dream uses its default system message, "You are a helpful
+assistant." Pass `--system TEXT` with nonempty text to replace it.
+
+The launcher passes this command straight to the binary, so use a local GGUF
+path and `--device cpu` (default) or `--device gpu`.
 
 ```bash
 printf 'What is diffusion?\nGive an example.\n' | ./mojo-dllm chat --model model.gguf --json
